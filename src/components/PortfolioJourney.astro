@@ -1,0 +1,104 @@
+---
+const milestones = [
+  {
+    year: 2020,
+    title: "Des serveurs Minecraft entre amis",
+    story: "Avec des amis, je monte mes premiers serveurs Minecraft. En écrivant des plugins pour nos parties, je découvre Java et le plaisir de programmer.",
+  },
+  {
+    year: 2021,
+    title: "Du navigateur au jeu vidéo",
+    story: "Je crée mes premiers sites avec HTML, CSS et JavaScript, puis j’essaie différents frameworks web. En parallèle, j’explore la création de jeux vidéo avec Unreal Engine 4.",
+  },
+  {
+    year: 2022,
+    title: "Mes débuts sur mobile",
+    story: "Je découvre le développement mobile avec Flutter. J’explore aussi les outils propres à chaque plateforme, avec Swift pour iOS et Java pour Android.",
+  },
+  {
+    year: 2023,
+    title: "Des outils pour l’entreprise familiale",
+    story: "Je réalise des outils pour l’entreprise de mes parents. Je commence aussi à utiliser l’intelligence artificielle pour gagner du temps dans mon travail.",
+  },
+  {
+    year: 2024,
+    title: "Un labo Linux à la maison",
+    story: "Avec les PC que j’ai chez moi, je monte des serveurs et je les mets en réseau. J’approfondis Linux et je me forme au déploiement avec Docker, Kubernetes et Argo CD.",
+  },
+  {
+    year: 2025,
+    title: "Epitech et mes premiers clients",
+    story: "J’intègre Epitech Rennes. J’y apprends le C et j’approfondis Python au fil des projets de mathématiques appliquées et d’IA. Je lance officiellement mon activité freelance et décroche rapidement mes premières missions auprès d’entreprises.",
+    source: {
+      text: "Epitech, première du classement 2026 des écoles du digital et du numérique du Figaro Étudiant",
+      url: "https://etudiant.lefigaro.fr/etudes/digital-com-journalisme/classement-digital-numerique/",
+    },
+  },
+  {
+    year: 2026,
+    title: "Du C++ au cloud Azure",
+    story: "À Epitech, j’apprends le C++ et Rust. Je prends en charge une infrastructure Azure pour approfondir ma pratique du cloud. Côté freelance, je refonds ce portfolio pour présenter mon travail à mes futurs clients.",
+  },
+];
+---
+<section id="parcours" class="frame journey" aria-labelledby="titre-parcours">
+  <h2 id="titre-parcours">Mon parcours</h2>
+  <div class="years" role="navigation" aria-label="Aller à une année du parcours">
+    {milestones.map(({ year }) => <a href={`#parcours-${year}`}>{year}</a>)}
+  </div>
+  <ol class="timeline" tabindex="0" aria-label="Parcours chronologique de 2020 à 2026">
+    {milestones.map(({ year, title, story, source }) => (
+      <li id={`parcours-${year}`} tabindex="-1">
+        <time datetime={String(year)}>{year}</time>
+        <div class="entry">
+          <h3>{title}</h3>
+          <p>{story}</p>
+          {source && <a class="source" href={source.url}>{source.text}</a>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .journey { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  h2 { font-size: clamp(2.45rem, 5vw, 4rem); }
+  .years { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin-block: 1.2rem 1.8rem; }
+  .years a { padding: .45rem .65rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; text-decoration: none; }
+  .years a:hover, .years a:focus-visible { color: white; background: var(--blue); }
+  .timeline {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, 21rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--blue) #e8eee8;
+    list-style: none;
+    padding: .25rem 0 1rem;
+    margin: 0;
+  }
+  .timeline li { position: relative; scroll-snap-align: start; padding: 1.35rem 1rem 0 0; border-top: 1px solid var(--line); }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    top: -.25rem;
+    left: .85rem;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  time { display: inline-block; padding: .1rem .75rem; background: var(--ink); color: white; font-weight: 600; }
+  .entry { padding: 1.15rem; background: #fff; border: 1px solid var(--line); border-radius: 0 .55rem .55rem .55rem; }
+  li:target time { background: var(--blue); }
+  li:target .entry { border-color: var(--blue); }
+  h3 { font-size: 1.8rem; }
+  .entry p { margin: .7rem 0 0; color: var(--muted); line-height: 1.45; }
+  .source { display: inline-block; margin-top: .8rem; font-size: .9rem; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  @media print {
+    .years { display: none; }
+    .timeline { display: block; overflow: visible; }
+    .timeline li { break-inside: avoid; }
+  }
+</style>
