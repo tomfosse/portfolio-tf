@@ -1,89 +1,26 @@
 ---
-import ProjectCard from "../components/ProjectCard.astro";
-import { projects } from "../data/projects";
-import "../styles/global.css";
-
-const githubUrl = "https://github.com/tomfosse";
-const linkedinUrl = "https://www.linkedin.com/in/tomfosse/";
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
-
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tom Fossé — Développeur freelance à Rennes</title>
-    <meta name="description" content="Tom Fossé, développeur freelance à Rennes. Applications web, outils métier, automatisation et DevOps." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
-  </head>
-  <body>
-    <a class="skip" href="#contenu">Aller au contenu</a>
-    <header class="frame masthead" id="accueil">
-      <a class="wordmark" href="#accueil">Tom Fossé<span>.</span></a>
-      <nav aria-label="Navigation principale">
-        <a href="#projets">Projets</a>
-        <a href="#expertises">Expertises</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main id="contenu">
-      <section class="frame hero" aria-labelledby="titre">
-        <p class="eyebrow hero-location">Développeur freelance <span>·</span> Rennes</p>
-        <h1 id="titre">Je développe des outils<br class="desktop-break" /> <em>pour le terrain.</em></h1>
-        <p class="hero-description">Applications web, automatisations et outils métier. Je prends en charge l’interface, le serveur et la mise en production.</p>
-        <a class="hero-contact" href="#contact">Discuter d’un projet</a>
-        <img class="portrait" src="/portrait.jpg" width="460" height="460" alt="Tom Fossé" />
-      </section>
-
-      <section class="frame work" id="projets" aria-labelledby="titre-projets">
-        <div class="section-heading">
-          <h2 id="titre-projets">Projets choisis</h2>
-          <a href={githubUrl}>Tout voir sur GitHub</a>
-        </div>
-        <div class="project-list">
-          {projects.map((project) => <ProjectCard project={project} />)}
-        </div>
-      </section>
-
-      <section class="services" id="expertises" aria-labelledby="titre-expertises">
-        <div class="frame services-inner">
-          <div class="services-intro">
-            <h2 id="titre-expertises">Ce que je fais</h2>
-            <p>Développeur indépendant et étudiant à Epitech Rennes, je peux intervenir sur une partie de votre projet ou le mener de la maquette à la mise en ligne.</p>
-          </div>
-          <dl>
-            <div>
-              <dt>Développement web</dt>
-              <dd>Interfaces, tableaux de bord, API et bases de données adaptés à vos usages métier.</dd>
-            </div>
-            <div>
-              <dt>Intégrations &amp; automatisation</dt>
-              <dd>Connexion de vos outils et automatisation du tri des demandes, des rappels et des autres tâches récurrentes.</dd>
-            </div>
-            <div>
-              <dt>Déploiement &amp; DevOps</dt>
-              <dd>Conteneurisation et automatisation des déploiements avec Docker, Kubernetes, Argo CD et Ansible.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="frame contact" id="contact" aria-labelledby="titre-contact">
-        <div>
-          <h2 id="titre-contact">Qu’aimeriez-vous construire&nbsp;?</h2>
-          <p>Racontez-moi votre projet sur LinkedIn.</p>
-        </div>
-        <a class="hero-contact" href={linkedinUrl}>M’écrire sur LinkedIn</a>
-      </section>
-    </main>
-
-    <footer class="frame footer">
-      <a class="wordmark" href="#accueil">Tom Fossé<span>.</span></a>
-      <a href={githubUrl}>GitHub</a>
-      <a href={linkedinUrl}>LinkedIn</a>
-    </footer>
-  </body>
-</html>
+<SiteLayout title="Développeur freelance à Rennes" description="Tom Fossé développe des applications web et des outils métier à Rennes. Découvrez ses projets et son travail de développement et de déploiement.">
+  <section class="frame cover">
+    <div class="introduction">
+      <p class="kicker">Freelance à Rennes</p>
+      <h1>Développeur<br /><i>full-stack.</i></h1>
+      <p class="lead">Je suis Tom Fossé. Je construis des outils pour les équipes qui gèrent des courses, des chantiers ou des demandes clients.</p>
+      <a class="button" href="/projets/">Explorer mes projets</a>
+    </div>
+    <a class="cover-plate" href="/projets/cab-manager/" aria-label="Découvrir Cab Manager">
+      <div class="blueprint" aria-hidden="true">
+        <span class="orbit"></span>
+        <div class="phone passenger"></div>
+        <div class="phone driver"></div>
+      </div>
+      <div class="plate-caption"><strong>Cab Manager</strong><span>Voir le projet</span></div>
+    </a>
+  </section>
+  <section class="frame home-note">
+    <img src="/portrait.jpg" width="460" height="460" alt="Tom Fossé" />
+    <div><h2>De l’interface au déploiement</h2><p>Développeur indépendant et étudiant à Epitech Rennes, je travaille sur le logiciel et sur l’infrastructure qui le fait tourner.</p>
+    <a href="/expertises/">Découvrir mes expertises</a></div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,15 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+const services = [
+  { title: "Applications métier", text: "Je conçois les interfaces, les API et les bases de données qui relient les étapes de votre activité. Pour un chantier, cela peut aller du devis signé jusqu’au rappel envoyé à l’artisan.", href: "/projets/tradespeople-manager/", example: "Le planning des artisans" },
+  { title: "Automatisation", text: "Je relie vos outils pour limiter les ressaisies et les tâches répétitives. Les décisions qui demandent un jugement restent entre les mains de votre équipe.", href: "/projets/ai-support-desk/", example: "Le traitement des tickets" },
+  { title: "Infrastructure & DevOps", text: "Je prépare l’environnement dans lequel votre application va tourner. Mon expérience porte sur la conteneurisation avec Docker, le déploiement avec Kubernetes et Argo CD, et l’automatisation avec Ansible.", href: "/contact/", example: "Parler de votre infrastructure" },
+];
+---
+<SiteLayout title="Expertises" description="Développement d’applications métier, automatisation et infrastructure. Les domaines d’intervention de Tom Fossé.">
+  <section class="frame page"><h1>Expertises<span>.</span></h1>
+    <div class="services">{services.map((service) => (
+      <section class="service"><h2>{service.title}</h2><div><p>{service.text}</p><a href={service.href}>{service.example}</a></div></section>
+    ))}</div>
+  </section>
+</SiteLayout>

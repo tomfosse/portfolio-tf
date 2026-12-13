@@ -1,0 +1,29 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { projects } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+const { project } = Astro.props;
+---
+<SiteLayout title={project.name} description={project.description}>
+  <article class="frame page">
+    <a class="back" href="/projets/">Tous les projets</a>
+    <div class="case-intro">
+      <div><p class="kicker">{project.category}</p><h1>{project.name}</h1></div>
+      <div><p class="lead">{project.description}</p><div class="actions">
+        <a class="button" href={project.demoUrl}>Essayer la démo</a>
+        <a href={project.repositoryUrl}>Code source</a>
+      </div></div>
+    </div>
+    <figure class="case-image"><img src={project.image} alt={project.imageAlt} width="1440" height="900" /><figcaption>{project.imageAlt}</figcaption></figure>
+    <div class="case-notes">
+      <section><h2>Comment ça marche</h2><ol>{project.workflow.map((step) => <li>{step}</li>)}</ol></section>
+      <section><h2>Technologies</h2><ul>{project.technologies.map((technology) => <li>{technology}</li>)}</ul></section>
+    </div>
+  </article>
+</SiteLayout>

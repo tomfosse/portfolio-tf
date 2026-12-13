@@ -1,0 +1,13 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects } from "../../data/projects";
+---
+<SiteLayout title="Projets" description="Trois applications métier de Tom Fossé. Découvrez les interfaces, le fonctionnement, les démos et le code source.">
+  <section class="frame page">
+    <h1>Mes projets<span>.</span></h1>
+    <div class="gallery">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</SiteLayout>
