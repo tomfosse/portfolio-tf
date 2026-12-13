@@ -1,4 +1,6 @@
 ---
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
 import "../styles/global.css";
 ---
 
@@ -31,19 +33,8 @@ import "../styles/global.css";
   </section>
   <section id="projets" class="wrap projects" aria-labelledby="titre-projets">
     <div class="section-head"><h2 id="titre-projets">Projets sélectionnés</h2><a class="text-link" href="https://github.com/tomfosse">Mon GitHub</a></div>
-    <div class="cards">
-      <article class="card">
-        <a class="shot support" href="https://ai-support.freelance.tomfosse.com" aria-label="Essayer AI Support Desk"><img src="/ai-support-desk.png" width="1440" height="900" loading="lazy" alt="Workflow de tri et de traitement des tickets dans n8n"></a>
-        <div class="card-copy"><p class="eyebrow">Automatisation du support</p><h3>AI Support Desk</h3><p>Un outil de support e-commerce qui trie les demandes et prépare des réponses à partir des commandes et du centre d’aide. L’équipe garde la validation des cas sensibles.</p><ul class="tags" aria-label="Technologies"><li>n8n</li><li>Claude</li><li>PostgreSQL</li></ul><div class="card-links"><a href="https://ai-support.freelance.tomfosse.com" aria-label="Démo de AI Support Desk">Voir la démo</a><a href="https://github.com/tomfosse/ai-support-desk" aria-label="Code de AI Support Desk">Code source</a></div></div>
-      </article>
-      <article class="card">
-        <a class="shot cab" href="https://cab-manager.freelance.tomfosse.com" aria-label="Essayer Cab Manager"><img src="/cab-manager.png" width="1440" height="900" loading="lazy" alt="Interfaces passager et chauffeur et console de répartition de Cab Manager"></a>
-        <div class="card-copy"><p class="eyebrow">Mobilité en temps réel</p><h3>Cab Manager</h3><p>Une plateforme pour les coopératives de taxis. Les passagers réservent, les chauffeurs reçoivent les courses et la centrale suit la flotte en temps réel.</p><ul class="tags" aria-label="Technologies"><li>Expo</li><li>NestJS</li><li>PostGIS</li></ul><div class="card-links"><a href="https://cab-manager.freelance.tomfosse.com" aria-label="Démo de Cab Manager">Voir la démo</a><a href="https://github.com/tomfosse/cab-manager" aria-label="Code de Cab Manager">Code source</a></div></div>
-      </article>
-      <article class="card">
-        <a class="shot trades" href="https://tradespeople.freelance.tomfosse.com" aria-label="Essayer Tradespeople Manager"><img src="/tradespeople.png" width="1440" height="900" loading="lazy" alt="Planning des chantiers dans Tradespeople Manager"></a>
-        <div class="card-copy"><p class="eyebrow">Gestion des chantiers</p><h3>Tradespeople Manager</h3><p>Une application pour coordonner les artisans et suivre les chantiers. Elle réunit le planning, les devis avec signature électronique et les rappels de rendez-vous.</p><ul class="tags" aria-label="Technologies"><li>Node.js</li><li>SQLite</li><li>Google Agenda</li></ul><div class="card-links"><a href="https://tradespeople.freelance.tomfosse.com" aria-label="Démo de Tradespeople Manager">Voir la démo</a><a href="https://github.com/tomfosse/scheduling-for-tradespeople" aria-label="Code de Tradespeople Manager">Code source</a></div></div>
-      </article>
+    <div class="project-list">
+      {projects.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
   <section id="expertises" class="wrap expertise" aria-labelledby="titre-expertises">
