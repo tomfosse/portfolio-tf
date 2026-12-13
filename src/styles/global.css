@@ -24,6 +24,7 @@ img { display: block; max-width: 100%; height: auto; }
 nav { margin-left: auto; gap: clamp(.85rem, 3vw, 2.5rem); }
 nav a { font-weight: 600; color: var(--ink); text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--blue); text-decoration: underline; }
+.button, .cv-link { border-radius: .75rem; }
 .cv-link {
   display: inline-flex;
   align-items: center;
