@@ -20,7 +20,7 @@ img { display: block; max-width: 100%; height: auto; }
 .masthead, footer, nav, .brand, .actions, .plate-caption { display: flex; align-items: center; }
 .masthead { justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--ink); padding-block: 1.25rem; }
 .brand { gap: .65rem; font: 700 1.55rem/1 var(--font-family); text-decoration: none; color: var(--ink); }
-.monogram { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; background: var(--blue); color: white; font: italic 700 1.85rem var(--font-family); letter-spacing: -.12em; padding-right: .18em; border-radius: 50% 50% 0 50%; }
+.monogram { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; background: var(--blue); color: white; font: 700 1.85rem var(--font-family); letter-spacing: -.12em; padding-right: .18em; border-radius: 50% 50% 0 50%; }
 nav { margin-left: auto; gap: clamp(.85rem, 3vw, 2.5rem); }
 nav a { font-weight: 600; color: var(--ink); text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--blue); text-decoration: underline; }
@@ -38,8 +38,7 @@ nav a:hover, nav a[aria-current] { color: var(--blue); text-decoration: underlin
 .cv-link:hover { background: var(--ink); color: var(--paper); }
 h1, h2, h3 { margin: 0; line-height: 1.06; font-family: var(--font-family); letter-spacing: -.025em; }
 h1 { font-size: clamp(2.6rem, 6vw, 5.65rem); font-weight: 600; }
-h1 i, h1 span { color: var(--blue); }
-h1 i { font-style: italic; }
+h1 span { color: var(--blue); }
 h2 { font-size: clamp(1.65rem, 3.2vw, 2.75rem); font-weight: 600; }
 .kicker { margin: 0 0 1.25rem; font-weight: 700; font-size: .9rem; color: var(--blue); }
 .lead { font-size: clamp(1.15rem, 1.6vw, 1.4rem); color: var(--muted); line-height: 1.45; }

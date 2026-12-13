@@ -36,7 +36,7 @@ const activities = [
 ---
 <section class="overview" aria-labelledby="overview-title">
   <div class="frame">
-    <h2 id="overview-title">Ce que <em>je fais</em></h2>
+    <h2 id="overview-title">Ce que <span>je fais</span></h2>
     <p class="lead">Je développe des applications web de bout en bout, de la première interface à la mise en production.</p>
     <div class="activities">
       {activities.map((activity) => (
@@ -58,7 +58,7 @@ const activities = [
 <style>
   .overview { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: #eaf0ec; }
   h2 { font-size: clamp(2.45rem, 5vw, 4rem); }
-  em, svg { color: var(--blue); }
+  h2 span, svg { color: var(--blue); }
   .lead { max-width: 41rem; margin-block: .6rem 2rem; }
   .activities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   article {
