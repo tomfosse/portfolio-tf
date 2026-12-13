@@ -2,49 +2,88 @@
 import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
 import "../styles/global.css";
+
+const githubUrl = "https://github.com/tomfosse";
+const linkedinUrl = "https://www.linkedin.com/in/tomfosse/";
 ---
 
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tom Fossé — Développeur freelance à Rennes</title>
-<meta name="description" content="Tom Fossé, développeur freelance à Rennes. Applications web, outils métier, automatisation et DevOps.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<header class="wrap top" id="accueil">
-  <a class="brand" href="#accueil"><span class="mark">tf.</span> Tom Fossé</a>
-  <nav aria-label="Navigation principale"><a href="#projets">Projets</a><a href="#expertises">Expertises</a><a class="nav-contact" href="#contact">Contact</a></nav>
-</header>
-<main id="contenu">
-  <section class="wrap hero" aria-labelledby="titre">
-    <div>
-      <p class="eyebrow">Développeur freelance · Rennes</p>
-      <h1 id="titre">Du prototype<br>à la <em>production.</em></h1>
-      <p class="intro">Je suis Tom Fossé. Je développe des applications web et des outils métier, de l’interface jusqu’à l’infrastructure qui les fait tourner.</p>
-      <div class="actions"><a class="button primary" href="#projets">Explorer mes projets</a><a class="button" href="#contact">Parlons de votre projet</a></div>
-    </div>
-    <figure class="portrait"><img src="/portrait.jpg" width="460" height="460" alt="Photo de profil de Tom Fossé"><figcaption><strong>Tom Fossé</strong><span>Full-stack &amp; DevOps</span></figcaption></figure>
-  </section>
-  <section id="projets" class="wrap projects" aria-labelledby="titre-projets">
-    <div class="section-head"><h2 id="titre-projets">Projets sélectionnés</h2><a class="text-link" href="https://github.com/tomfosse">Mon GitHub</a></div>
-    <div class="project-list">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
-  <section id="expertises" class="wrap expertise" aria-labelledby="titre-expertises">
-    <div><h2 id="titre-expertises">Comment je peux vous aider</h2><p>Je suis étudiant à Epitech Rennes et développeur indépendant. J’interviens sur l’ensemble d’un projet, de la maquette à la mise en ligne.</p></div>
-    <dl><div><dt>Applications web &amp; outils métier</dt><dd>Interfaces, tableaux de bord, API et bases de données pour vos usages métier.</dd></div><div><dt>Intégrations &amp; automatisation</dt><dd>Connexion de vos outils et automatisation de tâches comme le tri des demandes ou l’envoi de rappels.</dd></div><div><dt>Déploiement &amp; DevOps</dt><dd>Conteneurisation et automatisation des déploiements avec Docker, Kubernetes, Argo CD et Ansible.</dd></div></dl>
-  </section>
-  <section id="contact" class="wrap" aria-labelledby="titre-contact">
-    <div class="contact"><div><h2 id="titre-contact">Un projet en tête&nbsp;?</h2><p>Décrivez-moi votre besoin sur LinkedIn.</p></div><a class="button dark" href="https://www.linkedin.com/in/tomfosse/">M’écrire sur LinkedIn</a></div>
-  </section>
-</main>
-<footer class="wrap footer"><a class="brand" href="#accueil"><span class="mark">tf.</span> Tom Fossé</a><a href="https://github.com/tomfosse">GitHub</a><a href="https://www.linkedin.com/in/tomfosse/">LinkedIn</a></footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tom Fossé — Développeur freelance à Rennes</title>
+    <meta name="description" content="Tom Fossé, développeur freelance à Rennes. Applications web, outils métier, automatisation et DevOps." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="frame masthead" id="accueil">
+      <a class="wordmark" href="#accueil">Tom Fossé<span>.</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#expertises">Expertises</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="frame hero" aria-labelledby="titre">
+        <p class="eyebrow hero-location">Développeur freelance <span>·</span> Rennes</p>
+        <h1 id="titre">Je développe des outils<br class="desktop-break" /> <em>pour le terrain.</em></h1>
+        <p class="hero-description">Applications web, automatisations et outils métier. Je prends en charge l’interface, le serveur et la mise en production.</p>
+        <a class="hero-contact" href="#contact">Discuter d’un projet</a>
+        <img class="portrait" src="/portrait.jpg" width="460" height="460" alt="Tom Fossé" />
+      </section>
+
+      <section class="frame work" id="projets" aria-labelledby="titre-projets">
+        <div class="section-heading">
+          <h2 id="titre-projets">Projets choisis</h2>
+          <a href={githubUrl}>Tout voir sur GitHub</a>
+        </div>
+        <div class="project-list">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </section>
+
+      <section class="services" id="expertises" aria-labelledby="titre-expertises">
+        <div class="frame services-inner">
+          <div class="services-intro">
+            <h2 id="titre-expertises">Ce que je fais</h2>
+            <p>Développeur indépendant et étudiant à Epitech Rennes, je peux intervenir sur une partie de votre projet ou le mener de la maquette à la mise en ligne.</p>
+          </div>
+          <dl>
+            <div>
+              <dt>Développement web</dt>
+              <dd>Interfaces, tableaux de bord, API et bases de données adaptés à vos usages métier.</dd>
+            </div>
+            <div>
+              <dt>Intégrations &amp; automatisation</dt>
+              <dd>Connexion de vos outils et automatisation du tri des demandes, des rappels et des autres tâches récurrentes.</dd>
+            </div>
+            <div>
+              <dt>Déploiement &amp; DevOps</dt>
+              <dd>Conteneurisation et automatisation des déploiements avec Docker, Kubernetes, Argo CD et Ansible.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="frame contact" id="contact" aria-labelledby="titre-contact">
+        <div>
+          <h2 id="titre-contact">Qu’aimeriez-vous construire&nbsp;?</h2>
+          <p>Racontez-moi votre projet sur LinkedIn.</p>
+        </div>
+        <a class="hero-contact" href={linkedinUrl}>M’écrire sur LinkedIn</a>
+      </section>
+    </main>
+
+    <footer class="frame footer">
+      <a class="wordmark" href="#accueil">Tom Fossé<span>.</span></a>
+      <a href={githubUrl}>GitHub</a>
+      <a href={linkedinUrl}>LinkedIn</a>
+    </footer>
+  </body>
 </html>
