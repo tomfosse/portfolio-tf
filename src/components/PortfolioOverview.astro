@@ -1,0 +1,80 @@
+---
+const activities = [
+  {
+    title: "Développement full-stack",
+    description: "Je relie l’interface, l’API et la base de données. Sur Cab Manager, la même course passe du téléphone du passager à la console de la centrale.",
+    skills: ["TypeScript", "NestJS", "PostgreSQL"],
+    href: "/projets/cab-manager/",
+    link: "Découvrir Cab Manager",
+    icon: "M3 4h18v15H3z M3 8h18 M9 11l-3 2 3 2 M15 11l3 2-3 2",
+  },
+  {
+    title: "DevOps & infrastructure",
+    description: "Je prépare les conteneurs et j’automatise les déploiements pour que chaque version puisse être mise en ligne de manière reproductible.",
+    skills: ["Docker", "Kubernetes", "Argo CD", "Ansible"],
+    href: "/expertises/",
+    link: "Voir mes expertises",
+    icon: "M3 3h18v6H3z M3 15h18v6H3z M7 6h2 M7 18h2 M12 9v6",
+  },
+  {
+    title: "Missions freelance",
+    description: "Je pars des habitudes de votre équipe pour concevoir un outil sur mesure, par exemple un planning où un coordinateur peut répartir les interventions des artisans.",
+    skills: ["Outils métier", "Automatisation", "Intégrations"],
+    href: "/projets/tradespeople-manager/",
+    link: "Voir le planning des artisans",
+    icon: "M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 12v4",
+  },
+  {
+    title: "Projets personnels",
+    description: "Je publie mes projets et leurs démos sur GitHub. On peut y suivre le parcours d’un ticket de support ou tester la réservation d’un taxi.",
+    skills: ["Démos", "Code source", "Documentation"],
+    href: "https://github.com/tomfosse",
+    link: "Parcourir mon GitHub",
+    icon: "M6 7v11 M18 7v1c0 5-12 2-12 8 M8 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M20 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M8 20a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
+  },
+];
+---
+<section class="overview" aria-labelledby="overview-title">
+  <div class="frame">
+    <h2 id="overview-title">Ce que <em>je fais</em></h2>
+    <p class="lead">Je développe des applications web de bout en bout, de la première interface à la mise en production.</p>
+    <div class="activities">
+      {activities.map((activity) => (
+        <article>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d={activity.icon} />
+          </svg>
+          <h3>{activity.title}</h3>
+          <p>{activity.description}</p>
+          <ul aria-label="Domaines et technologies">
+            {activity.skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+          <a href={activity.href}>{activity.link}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .overview { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: #eaf0ec; }
+  h2 { font-size: clamp(2.45rem, 5vw, 4rem); }
+  em, svg { color: var(--blue); }
+  .lead { max-width: 41rem; margin-block: .6rem 2rem; }
+  .activities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  article {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.05rem, 1.8vw, 1.65rem);
+    background: var(--paper);
+    border: 1px solid #d5ded8;
+    border-radius: .65rem;
+  }
+  svg { align-self: center; margin-block: .25rem 1.3rem; }
+  h3 { font-size: 1.65rem; }
+  article p { color: var(--muted); line-height: 1.45; }
+  ul { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0 0 1rem; margin: auto 0 0; list-style: none; }
+  li { background: #e8eee8; border-radius: .2rem; padding: .12rem .45rem; font-size: .9rem; }
+  article a { padding-top: .8rem; border-top: 1px solid var(--line); font-size: 1rem; font-weight: 600; }
+  @media (max-width: 1000px) { .activities { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .activities { grid-template-columns: 1fr; } }
+</style>
